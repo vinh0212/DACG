@@ -1,0 +1,74 @@
+project:
+  name: "graph_malware_detector"
+  description: "APK Malware Detection using Graph Embedding and Machine Learning"
+  version: "1.0.0"
+
+paths:
+  data:
+    raw_apk:
+      malicious: "./data/apk/malicious"
+      benign: "./data/apk/benign"
+    gml:
+      malicious: "./data/gml/malicious"
+      benign: "./data/gml/benign"
+    json: "./data/json"
+    temp: "./temp"
+  models:
+    graph2vec: "./models/graph2vec.model"
+    classifier: "./models/random_forest_classifier.pkl"
+  results:
+    vectors: "./results/vectors.csv"
+    reduced_vectors: "./results/reduced_vectors.csv"
+    evaluation: "./results/evaluation"
+    visualization: "./results/visualization"
+
+graph_extraction:
+  timeout: 300  # Timeout in seconds for APK analysis
+  max_file_size: 100  # Maximum APK file size in MB
+
+graph2vec:
+  dimensions: 128
+  wl_iterations: 2
+  epochs: 10
+  min_count: 5
+  down_sampling: 0.0001
+  workers: 2
+  learning_rate: 0.025
+
+feature_selection:
+  method: "model"  # Options: "none", "variance", "univariate", "rfe", "model", "pca"
+  n_features: 64  # Number of features to select
+  threshold: 0.01  # Threshold for variance-based selection
+
+classification:
+  model: "random_forest"  # Options: "random_forest", "svm", "xgboost", "gbm", "knn", "mlp"
+  test_size: 0.2
+  random_state: 42
+  tune_hyperparams: false
+  models_to_evaluate: ["random_forest", "svm", "xgboost"]
+  cross_validation: 5
+
+random_forest:
+  n_estimators: 100
+  max_depth: null
+  min_samples_split: 2
+  class_weight: "balanced"
+
+svm:
+  C: 1.0
+  kernel: "rbf"
+  gamma: "scale"
+  probability: true
+  class_weight: "balanced"
+
+xgboost:
+  n_estimators: 100
+  max_depth: 6
+  learning_rate: 0.1
+  scale_pos_weight: 1
+
+runtime:
+  clean_temp: true
+  log_level: "INFO"
+  multiprocessing: true
+  n_jobs: -1  # Use all available CPU cores

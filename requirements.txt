@@ -1,0 +1,25 @@
+# Core data processing
+numpy
+pandas
+joblib
+tqdm
+
+# Graph processing and embeddings
+networkx
+gensim
+androguard
+
+# Machine learning
+scikit-learn
+xgboost
+
+# Visualization
+matplotlib
+seaborn
+
+# API
+flask
+flask-restx
+
+# Configuration
+PyYAML

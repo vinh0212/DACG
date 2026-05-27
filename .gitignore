@@ -1,0 +1,12 @@
+/data
+apk_malware_api.log
+/src/utils/__pycache__
+/detection_results
+/features
+/models
+/output
+/results
+/apk-classifi-base-on-graphapi-main
+/.venv
+*.pyc
+/.gitbackup
