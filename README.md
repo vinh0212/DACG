@@ -148,9 +148,9 @@ Ví dụ huấn luyện KNN và lưu ra file `.pkl`:
 
 ```bash
 python scripts/train_model.py \
-  --malware-csv apk-classifi-base-on-graphapi-main/Refactor/Data/features/malwarewithlabel.csv \
-  --benign-csv apk-classifi-base-on-graphapi-main/Refactor/Data/features/normalwithlabel.csv \
-  --existing-graph2vec-model apk-classifi-base-on-graphapi-main/Refactor/model/graph2vec.model \
+  --malware-csv /path/to/malwarewithlabel.csv \
+  --benign-csv /path/to/normalwithlabel.csv \
+  --existing-graph2vec-model /path/to/model/graph2vec.model \
   --classifier knn \
   --output-dir ./output/csv_knn
 ```

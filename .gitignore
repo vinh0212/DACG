@@ -10,3 +10,4 @@ apk_malware_api.log
 /.venv
 *.pyc
 /.gitbackup
+/command.txt
