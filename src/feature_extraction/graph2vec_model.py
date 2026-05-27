@@ -104,11 +104,18 @@ def read_and_extract_features(path, wl_iterations):
             
         # Get features
         if "features" in data:
-            features = data["features"]
-            features = {int(k) if k.isdigit() else k: v for k, v in features.items()}
+            raw_features = data["features"]
+            # Map string ID to actual graph node to prevent data type mismatch (KeyError in WL recursion)
+            node_map = {str(n): n for n in graph.nodes()}
+            features = {}
+            for k, v in raw_features.items():
+                str_k = str(k)
+                if str_k in node_map:
+                    features[node_map[str_k]] = str(v)
+                else:
+                    features[int(k) if isinstance(k, str) and k.isdigit() else k] = str(v)
         else:
-            features = dict(graph.degree())
-            features = {int(k) if isinstance(k, str) and k.isdigit() else k: v for k, v in features.items()}
+            features = {node: str(degree) for node, degree in graph.degree()}
         
         # Trích xuất đặc trưng và trả về ngay
         doc = extract_graph_features(graph, features, name, wl_iterations)
