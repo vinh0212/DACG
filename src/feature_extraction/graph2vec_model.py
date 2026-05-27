@@ -190,7 +190,7 @@ def save_embeddings(output_path, model, graph_paths, dimensions, batch_size=100)
     """
     Save embeddings in batches to reduce memory usage
     """
-    columns = ["graph_id"] + [f"dim_{i}" for i in range(dimensions)]
+    columns = ["graph_id"] + [f"x_{i}" for i in range(dimensions)]
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     
     # Create file with headers
@@ -249,7 +249,7 @@ def infer_vectors(model, documents, graph_paths, dimensions):
             vectors.append([name] + [0.0] * dimensions)
     
     # Create column names
-    column_names = ["graph_id"] + [f"dim_{i}" for i in range(dimensions)]
+    column_names = ["graph_id"] + [f"x_{i}" for i in range(dimensions)]
     
     # Create DataFrame and sort by graph_id
     df = pd.DataFrame(vectors, columns=column_names)

@@ -65,8 +65,8 @@ def feature_selection(X, y, model_type, n_features=None):
         
     elif model_type == 'gbr':
         # Only use 2 features (x8 and x82) for GBR as mentioned in the paper
-        if n_features is None and 'dim_8' in feature_names and 'dim_82' in feature_names:
-            selected_features = ['dim_8', 'dim_82']
+        if n_features is None and 'x_8' in feature_names and 'x_82' in feature_names:
+            selected_features = ['x_8', 'x_82']
             X_new = X[selected_features].values
         else:
             selector = SelectKBest(f_classif, k=2 if n_features is None else n_features)
