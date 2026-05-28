@@ -52,7 +52,7 @@ malware-detection/
 ├── scripts/
 │   ├── train_model.py - Huấn luyện các mô hình phát hiện mã độc
 │   └── detect_malware.py - Chạy phát hiện trên các tệp APK
-├── apk_malware_api.py - REST API với giao diện Swagger UI
+├── api_server.py - REST API với giao diện Swagger UI
 ├── models/ - Các mô hình phân loại đã lưu
 │   ├── random_forest_model.pkl
 │   ├── svm_model.pkl
@@ -213,9 +213,9 @@ API cung cấp giao diện phát hiện mã độc thông qua dịch vụ web:
 
 ```bash
 # Khởi động máy chủ API
-python api/apk_malware_api.py
+python api_server.py
 
-# Truy cập Swagger UI tại http://localhost:5000/swagger/
+# Truy cập Swagger UI tại http://localhost:8080/swagger/
 ```
 
 ## Tích hợp API
@@ -226,24 +226,24 @@ Hệ thống bao gồm một RESTful API có tài liệu Swagger, có thể đư
 
 - **POST /api/analyze**: Tải lên và phân tích một tệp APK
   ```bash
-  curl -X POST -F "file=@/path/to/suspicious.apk" http://localhost:5000/api/analyze
+  curl -X POST -F "file=@/path/to/suspicious.apk" http://localhost:8080/api/analyze
   ```
 
 - **POST /api/analyze_url**: Phân tích một APK từ URL
   ```bash
   curl -X POST -H "Content-Type: application/json" \
        -d '{"url":"https://example.com/sample.apk"}' \
-       http://localhost:5000/api/analyze_url
+       http://localhost:8080/api/analyze_url
   ```
 
 - **GET /api/models**: Liệt kê tất cả các mô hình phân loại khả dụng
   ```bash
-  curl -X GET http://localhost:5000/api/models
+  curl -X GET http://localhost:8080/api/models
   ```
 
 - **GET /api/info**: Lấy thông tin hệ thống và API
   ```bash
-  curl -X GET http://localhost:5000/api/info
+  curl -X GET http://localhost:8080/api/info
   ```
 
 ### Ví dụ: Tích hợp với ứng dụng Python
@@ -273,7 +273,7 @@ def get_models(api_url):
     return response.json()
 
 # Ví dụ sử dụng
-api_url = "http://localhost:5000"
+api_url = "http://localhost:8080"
 result = analyze_apk(api_url, "path/to/sample.apk")
 print(json.dumps(result, indent=2))
 
