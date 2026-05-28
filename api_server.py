@@ -64,8 +64,8 @@ logger = logging.getLogger(__name__)
 
 # Cấu hình
 GRAPH2VEC_MODEL_PATH = 'output/models/graph2vec.model'
-MODELS_DIR = 'models'
-FEATURES_DIR = 'features'
+MODELS_DIR = 'output/models'
+FEATURES_DIR = 'output/features'
 TEMP_DIR = 'temp_api'
 UPLOAD_FOLDER = 'uploads'
 ALLOWED_EXTENSIONS = {'apk'}

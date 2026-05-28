@@ -11,3 +11,6 @@ apk_malware_api.log
 *.pyc
 /.gitbackup
 /command.txt
+/mock_train.py
+/uploads
+/temp_api
